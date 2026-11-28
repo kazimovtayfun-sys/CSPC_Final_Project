@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.snakemake/
+.venv/
+.DS_Store
+.env
+results/*
+!results/.gitkeep
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+review/
+START-HERE.md
+data/raw/metadata.csv
