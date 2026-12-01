@@ -140,3 +140,36 @@ def test_cli_writes_one_csv_with_complete_pre_eol_windows(tmp_path):
     assert set(forecasts["model"]) == set(MODELS)
 
     assert forecasts.groupby("n_cycles")["delta_aic"].min().eq(0).all()
+
+@pytest.mark.parametrize(
+    ("fit_model", "synthetic_soh", "expected"),
+    [
+        pytest.param(
+            fit_linear,
+            1.02 - 0.002 * X,
+            [1.02, 0.002],
+            id="linear",
+        ),
+        pytest.param(
+            fit_exponential,
+            1.02 * np.exp(-0.008 * X),
+            [1.02, 0.008],
+            id="exponential",
+        ),
+        pytest.param(
+            fit_double_exponential,
+            0.75 * np.exp(-0.005 * X) + 0.25 * np.exp(-0.08 * X),
+            [0.75, 0.005, 0.25, 0.08],
+            id="double_exponential",
+        ),
+        pytest.param(
+            fit_sqrt,
+            1.02 - 0.025 * np.sqrt(X),
+            [1.02, 0.025],
+            id="sqrt",
+        ),
+    ],
+)
+def test_recovers_known_parameters(fit_model, synthetic_soh, expected):
+    estimated, _ = fit_model(X, synthetic_soh)
+    np.testing.assert_allclose(estimated, expected, rtol=0.01, atol=1e-8)
