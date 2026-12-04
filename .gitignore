@@ -3,3 +3,7 @@ __pycache__/
 .snakemake/
 .pytest_cache/
 *.zip
+
+.env
+.venv/
+.DS_Store
