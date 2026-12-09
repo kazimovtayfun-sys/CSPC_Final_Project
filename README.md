@@ -11,13 +11,15 @@ The analysis reports end-of-life prediction error in discharge cycles and
 measures how often nominal 90% prediction intervals contain the observed
 end-of-life cycle.
 
+# CSPC_Final_Project
+
 ## Contributors
 
-- [@ayanursamadli-cloud](https://github.com/ayanursamadli-cloud)
-- [@ayshasz](https://github.com/ayshasz)
-- [@fidangazanfarli](https://github.com/fidangazanfarli)
-- [@Maxinator3000](https://github.com/Maxinator3000)
-
+- [@ayanursamadli-cloud] - Explored the battery data and plotted state of health across cells. Integrated data loading, feature extraction, forecasting, and uncertainty estimation into Snakemake. Tested interval coverage on simulated batteries and documented how to reproduce the analysis. 
+- [@ayshasz] - Implemented the state-of-health filter and the leave-one-battery-out machine-learning forecasts. Tested that each held-out battery was excluded from training. Produced the capacity-fade and model-extrapolation plots (Figures 1–2) and the AIC comparison (Table 3). 
+- [@fidangazanfarli] - Implemented residual bootstrap and prediction intervals, evaluated interval coverage, and tested parameter recovery for the empirical fade models. Compared forecast errors across observation windows and produced the dataset and forecast-error summaries (Tables 1–2). 
+- [@Maxinator3000] - Implemented the empirical fade models, AIC ranking, and extrapolation to the end-of-life threshold. Produced the forecast-error and interval plots (Figures 3–4) and extended Snakemake to regenerate all figures and tables. 
+- [@kazimovtayfun-sys] - Set up the repository and documented the data source. Implemented the Arps decline-curve ODE solver and end-of-life forecasts, and tested the solver and observation cutoffs. 
 ## Data
 
 Download the [NASA Battery Dataset on Kaggle](https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset). See [the metadata instructions](data/raw/README.md) for the exact file and checksum.
